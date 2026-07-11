@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - EventHub</title>
+    <link rel="stylesheet" href="../css/login.css">
+    <style>
+        .admin-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #FF6B35;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .login-box h1 {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .login-box h1::after {
+            content: '👨‍💼';
+            margin-left: 10px;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .back-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-badge">ADMIN PORTAL</div>
+
+<div class="login-container">
+
+    <div class="login-box">
+
+        <h1>Admin Login</h1>
+
+        <form id="adminLoginForm">
+
+            <input
+                type="email"
+                id="adminEmail"
+                placeholder="Admin Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Admin Password"
+                required
+            >
+
+            <button type="submit" id="loginBtn">
+                Login
+            </button>
+
+        </form>
+
+        <div id="message"></div>
+
+        <div class="back-link">
+            <p>Not an admin? <a href="../index.html">Back to Home</a></p>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/admin-login.js"></script>
+
+</body>
+</html>

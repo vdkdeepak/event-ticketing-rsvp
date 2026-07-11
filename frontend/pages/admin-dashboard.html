@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EventHub</title>
+    <link rel="stylesheet" href="../css/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-ticket"></i>
+                <span>EventHub</span>
+            </div>
+            <span class="admin-badge-sidebar">ADMIN</span>
+        </div>
+
+        <nav>
+            <ul class="sidebar-nav">
+                <li><a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard
+                </a></li>
+                <li><a href="#events" class="nav-link" data-page="events">
+                    <i class="fa-solid fa-calendar"></i> Events
+                </a></li>
+                <li><a href="#bookings" class="nav-link" data-page="bookings">
+                    <i class="fa-solid fa-ticket"></i> Bookings
+                </a></li>
+                <li><a href="#users" class="nav-link" data-page="users">
+                    <i class="fa-solid fa-users"></i> Users
+                </a></li>
+                <li><a href="#payments" class="nav-link" data-page="payments">
+                    <i class="fa-solid fa-credit-card"></i> Payments
+                </a></li>
+                <li><a href="#messages" class="nav-link" data-page="messages">
+                    <i class="fa-solid fa-envelope"></i> Messages
+                </a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-logout">
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fa-solid fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Alert Messages -->
+        <div id="alertBox" class="alert alert-success">
+            <i class="fa-solid fa-check-circle"></i>
+            <span id="alertMessage"></span>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page active">
+            <h1 class="page-title">📊 Dashboard</h1>
+            
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-card-title">Total Events</div>
+                    <div class="stat-card-value" id="totalEvents">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-title">Total Bookings</div>
+                    <div class="stat-card-value" id="totalBookings">0</div>
+                </div>
+                <div class="stat-card users">
+                    <div class="stat-card-title">Total Users</div>
+                    <div class="stat-card-value" id="totalUsers">0</div>
+                </div>
+                <div class="stat-card revenue">
+                    <div class="stat-card-title">Total Revenue</div>
+                    <div class="stat-card-value" id="totalRevenue">₹0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-title">Total Payments</div>
+                    <div class="stat-card-value" id="totalPayments">0</div>
+                </div>
+                <div class="stat-card messages">
+                    <div class="stat-card-title">Contact Messages</div>
+                    <div class="stat-card-value" id="totalMessages">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events Page -->
+        <div id="events-page" class="page" style="display: none;">
+            <h1 class="page-title">📅 Manage Events</h1>
+            
+            <div class="table-section">
+                <div class="section-header">
+                    <h2 class="section-title">All Events</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" id="addEventBtn">
+                            <i class="fa-solid fa-plus"></i> Add Event
+                        </button>
+                        <div class="search-box">
+                            <input type="text" id="eventsSearchInput" placeholder="Search events...">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="eventsTableContainer">
+                    <div class="loading">Loading events...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bookings Page -->
+        <div id="bookings-page" class="page" style="display: none;">
+            <h1 class="page-title">🎫 Manage Bookings</h1>
+            
+            <div class="table-section">
+                <div class="section-header">
+                    <h2 class="section-title">All Bookings</h2>
+                    <div class="search-box">
+                        <input type="text" id="bookingsSearchInput" placeholder="Search bookings...">
+                    </div>
+                </div>
+
+                <div id="bookingsTableContainer">
+                    <div class="loading">Loading bookings...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Page -->
+        <div id="users-page" class="page" style="display: none;">
+            <h1 class="page-title">👥 Manage Users</h1>
+            
+            <div class="table-section">
+                <div class="section-header">
+                    <h2 class="section-title">All Users</h2>
+                    <div class="search-box">
+                        <input type="text" id="usersSearchInput" placeholder="Search users...">
+                    </div>
+                </div>
+
+                <div id="usersTableContainer">
+                    <div class="loading">Loading users...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payments Page -->
+        <div id="payments-page" class="page" style="display: none;">
+            <h1 class="page-title">💳 Manage Payments</h1>
+            
+            <div class="table-section">
+                <div class="section-header">
+                    <h2 class="section-title">All Payments</h2>
+                    <div class="search-box">
+                        <input type="text" id="paymentsSearchInput" placeholder="Search payments...">
+                    </div>
+                </div>
+
+                <div id="paymentsTableContainer">
+                    <div class="loading">Loading payments...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Page -->
+        <div id="messages-page" class="page" style="display: none;">
+            <h1 class="page-title">✉️ Contact Messages</h1>
+            
+            <div class="table-section">
+                <div class="section-header">
+                    <h2 class="section-title">All Messages</h2>
+                    <div class="search-box">
+                        <input type="text" id="messagesSearchInput" placeholder="Search messages...">
+                    </div>
+                </div>
+
+                <div id="messagesTableContainer">
+                    <div class="loading">Loading messages...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Add/Edit Event Modal -->
+<div id="eventModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header" id="eventModalTitle">Add Event</div>
+        <form id="eventForm" class="modal-body">
+            <div class="form-group">
+                <label for="eventTitle">Event Title</label>
+                <input type="text" id="eventTitle" required>
+            </div>
+            <div class="form-group">
+                <label for="eventDescription">Description</label>
+                <textarea id="eventDescription"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="eventVenue">Venue</label>
+                <input type="text" id="eventVenue" required>
+            </div>
+            <div class="form-group">
+                <label for="eventDate">Date</label>
+                <input type="text" id="eventDate" placeholder="e.g., 2026-07-15" required>
+            </div>
+            <div class="form-group">
+                <label for="eventPrice">Price (₹)</label>
+                <input type="number" id="eventPrice" step="0.01" required>
+            </div>
+            <div class="form-group">
+                <label for="eventImage">Image URL</label>
+                <input type="url" id="eventImage" required>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeEventModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Event</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- View Message Modal -->
+<div id="messageModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">View Message</div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Name</label>
+                <div id="messageName" style="padding: 10px; background: #1e2a3a; border-radius: 8px;"></div>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <div id="messageEmail" style="padding: 10px; background: #1e2a3a; border-radius: 8px;"></div>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <div id="messageText" style="padding: 10px; background: #1e2a3a; border-radius: 8px; min-height: 100px; white-space: pre-wrap;"></div>
+            </div>
+            <div class="form-group">
+                <label>Received</label>
+                <div id="messageDate" style="padding: 10px; background: #1e2a3a; border-radius: 8px;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" id="deleteMessageBtn">Delete</button>
+                <button type="button" class="btn btn-secondary" onclick="closeMessageModal()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/admin-dashboard.js"></script>
+
+</body>
+</html>

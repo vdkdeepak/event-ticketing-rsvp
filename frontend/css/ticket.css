@@ -1,0 +1,43 @@
+body{
+    margin:0;
+    background:#0f172a;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.ticket{
+    width:420px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+.ticket h1{
+    color:#2563eb;
+    text-align:center;
+}
+
+.ticket h2{
+    text-align:center;
+    color:green;
+}
+
+.ticket p{
+    font-size:18px;
+    margin:15px 0;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+}
